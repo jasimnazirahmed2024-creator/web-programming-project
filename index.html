@@ -1,0 +1,328 @@
+<html>
+<head>
+  <title>Privacy Mask</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <div class="brand-dot"></div>
+          <span class="brand-name">Privacy Mask</span>
+        </div>
+      </div>
+      <nav>
+        <ul class="nav-links">
+          <li><button class="nav-btn active"  onclick="switchPage('home')">Editor</button></li>
+          <li><button class="nav-btn"         onclick="switchPage('tech')">Technology</button></li>
+          <li><button class="nav-btn"         onclick="switchPage('settings')">Settings</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home-page" class="page active">
+    <div class="hero-section">
+
+      <div class="intro-column">
+        <h1 class="page-title">
+          Redact Sensitive Data <span class="gradient-text">Permanently.</span>
+        </h1>
+        <p class="description">
+          High-fidelity blurring powered entirely by your browser.
+          No images ever leave your device — complete privacy, zero uploads.
+        </p>
+        <div class="stats-row">
+          <div class="stat-pill"><span class="stat-num">100%</span><span class="stat-label">Local</span></div>
+          <div class="stat-pill"><span class="stat-num">0</span><span class="stat-label">Uploads</span></div>
+          <div class="stat-pill"><span class="stat-num">HD</span><span class="stat-label">Export</span></div>
+        </div>
+        <div class="features-list">
+          <div class="feature-item">
+            <div class="feature-icon">🖌️</div>
+            <span class="feature-text"><strong>Free-draw redaction</strong> — paint blur over any region</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">⚡</div>
+            <span class="feature-text"><strong>GPU-accelerated</strong> — real-time smooth blurring</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">💾</div>
+            <span class="feature-text"><strong>HD export</strong> — full resolution PNG download</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🔒</div>
+            <span class="feature-text"><strong>Zero network</strong> — everything stays on-device</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-card">
+
+        <div id="initial-state" class="initial-state">
+          <div class="upload-zone" id="dropZone" onclick="document.getElementById('imageLoader').click()">
+            <span class="upload-icon">📂</span>
+            <h3 class="upload-title">Upload an Image</h3>
+            <p class="upload-sub">Drag &amp; drop or click to browse your files</p>
+            <button class="upload-btn" type="button">Choose File</button>
+            <p class="formats">Supports PNG, JPG, WEBP, GIF, BMP</p>
+          </div>
+          <input type="file" id="imageLoader" accept="image/*" class="file-input">
+        </div>
+
+        <div id="editor-ui" style="display:none">
+          <div class="toolbar">
+            <div class="tool-pills">
+              <button class="tool-pill active" id="toolBlur"      onclick="setTool('blur')">🌫 Blur</button>
+              <button class="tool-pill"        id="toolPixelate"  onclick="setTool('pixelate')">⬛ Pixelate</button>
+              <button class="tool-pill"        id="toolBlack"     onclick="setTool('black')">⬜ Black Bar</button>
+            </div>
+            <div class="toolbar-row">
+              <label class="toolbar-label">Brush Size: <span id="sizeVal" class="toolbar-value">50</span>px</label>
+              <button type="button" class="icon-btn" onclick="resetBrush()" title="Reset brush">🧹</button>
+            </div>
+            <input type="range" id="brushSlider" min="10" max="150" value="50" class="slider">
+          </div>
+
+          <div class="history-row">
+            <button class="btn btn-secondary" onclick="undo()"     style="padding:9px 16px;font-size:0.82rem;">↩ Undo</button>
+            <button class="btn btn-secondary" onclick="redo()"     style="padding:9px 16px;font-size:0.82rem;">↪ Redo</button>
+            <button class="btn btn-secondary" onclick="newImage()" style="padding:9px 16px;font-size:0.82rem;margin-left:auto;">↑ New Image</button>
+          </div>
+
+          <div class="action-row">
+            <button id="downloadBtn" class="btn btn-success" style="flex:1">⬇ Export HD</button>
+            <button type="button" onclick="clearCanvas()" class="btn btn-secondary">✕ Clear All</button>
+          </div>
+
+          <div class="canvas-wrapper" id="canvasWrapper">
+            <canvas id="mainCanvas" class="paint-canvas"></canvas>
+          </div>
+          <p class="canvas-hint">Click and drag to redact areas</p>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <section id="tech-page" class="page">
+    <div class="tech-page-inner">
+
+      <div class="tech-hero">
+        <div class="section-badge">⚙️ How It Works</div>
+        <h1 class="page-title gradient-text">The Architecture<br>of Privacy</h1>
+        <p class="description">
+          Privacy Mask uses a zero-footprint workflow built entirely on native browser APIs.
+          Every operation — from file loading to export — happens locally on your machine.
+        </p>
+      </div>
+
+      <div class="how-it-works">
+        <h2 class="h2-section">Three-step workflow</h2>
+        <p class="h2-sub">From upload to export in seconds, all inside your browser.</p>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">Step 01</span>
+            <span class="step-icon">📁</span>
+            <h3 class="step-title">Load locally</h3>
+            <p class="step-desc">The FileReader API reads your image binary directly into memory. No network request is ever made — the file never leaves your machine.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Step 02</span>
+            <span class="step-icon">🎨</span>
+            <h3 class="step-title">Redact in-browser</h3>
+            <p class="step-desc">The Canvas 2D API renders your image at full resolution. As you paint, blur or pixelate effects are composited in real time using GPU-accelerated filter operations.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Step 03</span>
+            <span class="step-icon">💾</span>
+            <h3 class="step-title">Export high-fidelity</h3>
+            <p class="step-desc">The canvas is serialized to PNG at its native resolution. The download is triggered entirely client-side — no server, no cloud, no trace.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tech-stack">
+        <h2 class="h2-section">Core browser APIs</h2>
+        <p class="h2-sub">Every feature is powered by technology that's built into your browser.</p>
+        <div class="tech-cards">
+          <div class="tech-card">
+            <div class="tech-card-icon tc-blue">📖</div>
+            <div>
+              <h3 class="tech-card-title">FileReader API</h3>
+              <p class="tech-card-desc">Reads local binary file data asynchronously without any server-side processing. The image is decoded directly into a data URL in memory.</p>
+            </div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-card-icon tc-purple">🖼</div>
+            <div>
+              <h3 class="tech-card-title">Canvas 2D API</h3>
+              <p class="tech-card-desc">Provides pixel-level drawing operations including composite blending, filter effects, and high-fidelity pixel manipulation for redaction.</p>
+            </div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-card-icon tc-green">⚡</div>
+            <div>
+              <h3 class="tech-card-title">GPU Acceleration</h3>
+              <p class="tech-card-desc">CSS filter and Canvas filter properties are hardware-accelerated by the browser's GPU pipeline, enabling real-time blur without performance drops.</p>
+            </div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-card-icon tc-amber">🔗</div>
+            <div>
+              <h3 class="tech-card-title">Blob &amp; URL API</h3>
+              <p class="tech-card-desc">Converts the canvas pixels to a binary blob, then creates an ephemeral object URL for the browser's native download mechanism — no external libraries needed.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="privacy-section">
+        <div class="privacy-icon-big">🛡️</div>
+        <div>
+          <h2 class="privacy-title">Zero data footprint</h2>
+          <p class="privacy-desc">Privacy Mask is designed from the ground up so that your images are never transmitted anywhere. There are no analytics, no telemetry, and no network calls made when you use the editor.</p>
+          <div class="privacy-checks">
+            <div class="check-item"><div class="check-dot">✓</div> Images are never uploaded to any server</div>
+            <div class="check-item"><div class="check-dot">✓</div> No third-party tracking or analytics</div>
+            <div class="check-item"><div class="check-dot">✓</div> Runs 100% offline after initial page load</div>
+            <div class="check-item"><div class="check-dot">✓</div> Export goes directly to your downloads folder</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="settings-page" class="page">
+    <div class="settings-page-inner">
+
+      <div style="margin-bottom:40px">
+        <div class="section-badge">⚙️ Preferences</div>
+        <h1 class="page-title gradient-text" style="font-size:2.4rem">Settings</h1>
+        <p class="description">Customize your redaction experience. All settings are stored locally in your browser.</p>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">Export</div>
+        <div class="settings-card">
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Export Quality</div>
+              <div class="setting-desc">PNG export quality (1.0 = lossless maximum)</div>
+            </div>
+            <div class="setting-control">
+              <select class="setting-select" id="exportQuality">
+                <option value="1.0" selected>High (1.0)</option>
+                <option value="0.9">Standard (0.9)</option>
+                <option value="0.75">Compressed (0.75)</option>
+              </select>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Export Format</div>
+              <div class="setting-desc">File format for downloaded images</div>
+            </div>
+            <div class="setting-control">
+              <select class="setting-select" id="exportFormat">
+                <option value="png" selected>PNG</option>
+                <option value="jpeg">JPEG</option>
+                <option value="webp">WebP</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">Redaction</div>
+        <div class="settings-card">
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Default Blur Strength</div>
+              <div class="setting-desc">Blur intensity applied when using the blur tool</div>
+            </div>
+            <div class="setting-control slider-setting">
+              <input type="range" min="5" max="40" value="20" id="blurStrength"
+                     oninput="document.getElementById('blurVal').textContent = this.value + 'px'">
+              <span class="slider-val" id="blurVal">20px</span>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Default Brush Size</div>
+              <div class="setting-desc">Starting brush size when a new image is loaded</div>
+            </div>
+            <div class="setting-control slider-setting">
+              <input type="range" min="10" max="150" value="50" id="defaultBrush"
+                     oninput="document.getElementById('brushVal').textContent = this.value + 'px'">
+              <span class="slider-val" id="brushVal">50px</span>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Pixelate Block Size</div>
+              <div class="setting-desc">Size of pixels when using the pixelate tool</div>
+            </div>
+            <div class="setting-control slider-setting">
+              <input type="range" min="4" max="32" value="12" id="pixelSize"
+                     oninput="document.getElementById('pixVal').textContent = this.value + 'px'">
+              <span class="slider-val" id="pixVal">12px</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">Interface</div>
+        <div class="settings-card">
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Show Canvas Hint</div>
+              <div class="setting-desc">Display the "click and drag" tip below the canvas</div>
+            </div>
+            <div class="setting-control">
+              <button class="toggle on" id="hintToggle" onclick="this.classList.toggle('on')"></button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Confirm Before Clear</div>
+              <div class="setting-desc">Ask for confirmation before clearing all redactions</div>
+            </div>
+            <div class="setting-control">
+              <button class="toggle on" id="confirmToggle" onclick="this.classList.toggle('on')"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="save-bar">
+        <span class="save-info">Settings save automatically — <strong>all data stays local</strong></span>
+        <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+      </div>
+
+      <div class="about-card">
+        <div class="about-logo">🛡</div>
+        <div>
+          <div class="about-name">Privacy Mask</div>
+          <div class="about-tagline">A zero-upload image redaction tool. Built with native browser APIs for complete privacy. Open-source and free to use.</div>
+          <span class="version-badge">v1.0.0 — Local Build</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="toast" id="toast">
+    <span class="toast-icon" id="toastIcon">✅</span>
+    <span id="toastMsg">Done!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
